@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barbearia Navalha de Ouro — Demonstração</title>
-<meta name="description" content="Página de demonstração para barbearia: serviços, preços, horário, localização e agendamento pelo WhatsApp.">
+<meta name="description" content="Página de demonstração para barbearia: serviços, preços, horário, localização e pedido de horário pelo WhatsApp.">
 <style>
   :root{
     --bg:#faf8f4; --surface:#ffffff; --text:#23201b; --muted:#6f6a60;
@@ -101,10 +101,10 @@
     <a class="brand" href="#inicio">Navalha <em>de Ouro</em></a>
     <nav class="navlinks" aria-label="Principal">
       <a href="#servicos">Serviços</a>
-      <a href="#agendar">Agendar</a>
+      <a href="#agendar">Pedir horário</a>
       <a href="#local">Local</a>
     </nav>
-    <a class="btn btn-dark" href="#agendar">Agendar</a>
+    <a class="btn btn-dark" href="#agendar">Pedir horário</a>
   </div>
 </header>
 
@@ -113,9 +113,9 @@
     <section class="hero">
       <div class="eyebrow">Barbearia no Recife</div>
       <h1>Corte bem feito, <em>sem complicação.</em></h1>
-      <p class="lead">Veja os serviços e preços, escolha o horário que funciona pra você e confirme pelo WhatsApp. Simples assim.</p>
+      <p class="lead">Veja os serviços e preços e peça seu horário pelo WhatsApp. A gente confirma rapidinho se está livre.</p>
       <div class="actions">
-        <a class="btn btn-whats" href="#agendar">Agendar pelo WhatsApp</a>
+        <a class="btn btn-whats" href="#agendar">Pedir horário no WhatsApp</a>
         <a class="btn btn-light" href="#servicos">Ver serviços e preços</a>
       </div>
       <div class="meta">
@@ -163,8 +163,8 @@
     </section>
 
     <section id="agendar">
-      <h2>Agendar</h2>
-      <p class="sub">Preencha rapidinho e a gente abre o WhatsApp com a mensagem pronta. É só enviar.</p>
+      <h2>Pedir horário</h2>
+      <p class="sub">Preencha rapidinho e a gente abre o WhatsApp com a mensagem pronta. O horário é a sua preferência — a confirmação vem na conversa, se ele estiver livre. Se não estiver, a gente sugere outro.</p>
       <form class="booking" id="bookingForm">
         <label for="service">Serviço</label>
         <select id="service">
@@ -184,14 +184,14 @@
           <option>Lucas</option>
         </select>
 
-        <label for="when">Dia e horário preferidos</label>
+        <label for="when">Dia e horário que você prefere</label>
         <input id="when" type="text" placeholder="Ex.: sábado, umas 10h">
 
         <label for="name">Seu nome</label>
         <input id="name" type="text" placeholder="Como podemos te chamar?">
 
         <p class="summary" id="summary" aria-live="polite"></p>
-        <button class="btn btn-whats" type="submit" style="width:100%">Confirmar no WhatsApp</button>
+        <button class="btn btn-whats" type="submit" style="width:100%">Enviar pedido no WhatsApp</button>
       </form>
     </section>
 
@@ -199,7 +199,7 @@
       <div class="two">
         <div>
           <h2>Local e horário</h2>
-          <p class="sub">Passe pra conhecer, ou agende antes pra garantir seu horário.</p>
+          <p class="sub">Passe pra conhecer, ou peça seu horário antes pelo WhatsApp.</p>
           <ul class="info">
             <li><span>Endereço</span><strong>Rua Exemplo, 123 — Recife/PE</strong></li>
             <li><span>Horário</span><strong>Seg a sáb · 9h às 19h</strong></li>
@@ -212,8 +212,8 @@
         <div>
           <h2>Dúvidas frequentes</h2>
           <details>
-            <summary>Preciso agendar ou posso chegar direto?</summary>
-            <p>Agendando pelo WhatsApp, seu horário fica reservado. Chegando direto, atendemos por ordem de chegada se houver vaga.</p>
+            <summary>Preciso pedir horário ou posso chegar direto?</summary>
+            <p>Pedindo pelo WhatsApp, a gente confirma na conversa se o horário está livre e deixa reservado pra você. Chegando direto, atendemos por ordem de chegada se houver vaga.</p>
           </details>
           <details>
             <summary>Posso remarcar?</summary>
@@ -229,14 +229,14 @@
 
     <section class="cta">
       <h2>Pronto pra alinhar o visual?</h2>
-      <p>Escolha o serviço, o horário, e confirme em menos de um minuto.</p>
-      <a class="btn btn-whats" href="#agendar">Agendar meu horário</a>
+      <p>Escolha o serviço e o horário que você prefere. A gente confirma no WhatsApp.</p>
+      <a class="btn btn-whats" href="#agendar">Pedir meu horário</a>
     </section>
   </div>
 </main>
 
 <footer>Navalha de Ouro — página de demonstração, criada para apresentação.</footer>
-<a class="btn btn-whats float" href="#agendar">Agendar no WhatsApp</a>
+<a class="btn btn-whats float" href="#agendar">Pedir horário no WhatsApp</a>
 
 <script>
   const service = document.getElementById('service');
@@ -248,7 +248,7 @@
   function updateSummary(){
     const parts = [service.value, 'com ' + barber.value.toLowerCase()];
     if (when.value.trim()) parts.push(when.value.trim());
-    summary.innerHTML = 'Seu agendamento: <strong>' + parts.join(' · ') + '</strong>';
+    summary.innerHTML = 'Seu pedido: <strong>' + parts.join(' · ') + '</strong>';
   }
   [service, barber, when, name].forEach(el => el.addEventListener('input', updateSummary));
   updateSummary();
@@ -260,14 +260,13 @@
       document.getElementById('agendar').scrollIntoView({behavior:'smooth'});
     });
   });
-
   document.getElementById('bookingForm').addEventListener('submit', e => {
     e.preventDefault();
-    const lines = ['Olá! Quero agendar um horário.'];
+    const lines = ['Olá! Quero pedir um horário.'];
     if (name.value.trim()) lines.push('Nome: ' + name.value.trim());
     lines.push('Serviço: ' + service.value);
     lines.push('Barbeiro: ' + barber.value);
-    if (when.value.trim()) lines.push('Dia/horário preferido: ' + when.value.trim());
+    if (when.value.trim()) lines.push('Dia/horário que prefiro: ' + when.value.trim() + ' (pode confirmar se está livre?)');
     window.open('https://wa.me/5581999999999?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 </script>
