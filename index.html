@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Navalha de Ouro — Demonstração</title>
+<meta name="description" content="Página de demonstração para barbearia: serviços, preços, horário, localização e agendamento pelo WhatsApp.">
+<style>
+  :root{
+    --bg:#faf8f4; --surface:#ffffff; --text:#23201b; --muted:#6f6a60;
+    --line:#e7e1d6; --accent:#8a6d3b; --accent-soft:#f3ecdf; --green:#1f9d55;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+       line-height:1.65;font-size:17px}
+  a{color:inherit;text-decoration:none}
+  .demo{background:var(--accent-soft);color:var(--accent);text-align:center;
+        font-size:.85rem;font-weight:700;padding:.55rem 1rem;letter-spacing:.02em}
+  .wrap{max-width:880px;margin:0 auto;padding:0 1.25rem}
+  header{border-bottom:1px solid var(--line);background:rgba(250,248,244,.92);
+         position:sticky;top:0;backdrop-filter:blur(8px);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+  .brand{font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;letter-spacing:.01em}
+  .brand em{color:var(--accent);font-style:normal}
+  .navlinks{display:flex;gap:1.4rem;color:var(--muted);font-size:.95rem}
+  .navlinks a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+       border-radius:999px;padding:.8rem 1.5rem;font-weight:700;font-size:1rem;
+       border:1px solid transparent;cursor:pointer;transition:.2s}
+  .btn-dark{background:var(--text);color:#fff}
+  .btn-dark:hover{background:#3a362e}
+  .btn-light{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-light:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-whats{background:var(--green);color:#fff}
+  .btn-whats:hover{filter:brightness(1.05)}
+  section{padding:4.5rem 0}
+  .hero{padding:5.5rem 0 4rem;text-align:left}
+  .eyebrow{color:var(--accent);font-size:.85rem;font-weight:700;
+           letter-spacing:.16em;text-transform:uppercase}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;
+     font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.12;letter-spacing:-.01em;margin:1rem 0}
+  h1 em{color:var(--accent);font-style:italic}
+  .lead{color:var(--muted);font-size:1.12rem;max-width:34rem;margin:0}
+  .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+  .meta{display:flex;flex-wrap:wrap;gap:.5rem 2rem;color:var(--muted);
+        font-size:.95rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+  .meta strong{color:var(--text);font-weight:700}
+  h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;
+     font-size:2rem;margin:0 0 .5rem;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 2.4rem;max-width:36rem}
+  .services{border-top:1px solid var(--line)}
+  .service{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:1.2rem;
+           padding:1.35rem 0;border-bottom:1px solid var(--line)}
+  .service h3{margin:0;font-size:1.08rem;font-weight:700}
+  .service p{margin:.15rem 0 0;color:var(--muted);font-size:.95rem}
+  .price{font-weight:700;white-space:nowrap}
+  .pick{background:none;border:1px solid var(--line);border-radius:999px;
+        padding:.45rem 1rem;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--accent)}
+  .pick:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .tag{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .booking{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:2rem}
+  label{display:block;font-weight:700;font-size:.95rem;margin:1.2rem 0 .4rem}
+  label:first-of-type{margin-top:0}
+  select,input{width:100%;background:var(--bg);color:var(--text);
+               border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;font-size:1rem}
+  select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .summary{color:var(--muted);font-size:.98rem;margin:1.4rem 0}
+  .summary strong{color:var(--text)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+  .info{list-style:none;margin:0;padding:0}
+  .info li{display:flex;justify-content:space-between;gap:1rem;
+           padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .info span{color:var(--muted)} .info strong{font-weight:700;text-align:right}
+  details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin:.6rem 0 0}
+  .cta{text-align:center;padding:4.5rem 0 5.5rem}
+  .cta h2{font-size:2.3rem}
+  .cta p{color:var(--muted);margin:0 auto 2rem;max-width:30rem}
+  footer{border-top:1px solid var(--line);color:var(--muted);
+         text-align:center;padding:2.2rem 1rem 6rem;font-size:.92rem}
+  .float{position:fixed;right:1rem;bottom:1rem;z-index:20;
+         box-shadow:0 10px 28px rgba(35,32,27,.18)}
+  @media(max-width:720px){
+    .navlinks{display:none}
+    .service{grid-template-columns:1fr auto}
+    .service .pick{grid-column:1/-1;justify-self:start}
+    .two{grid-template-columns:1fr}
+    .float{left:1rem;right:1rem}
+    section{padding:3.2rem 0}
+  }
+</style>
+</head>
+<body>
+<div class="demo">Página de demonstração — nome, preços e endereço são exemplos</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">Navalha <em>de Ouro</em></a>
+    <nav class="navlinks" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#local">Local</a>
+    </nav>
+    <a class="btn btn-dark" href="#agendar">Agendar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Barbearia no Recife</div>
+      <h1>Corte bem feito, <em>sem complicação.</em></h1>
+      <p class="lead">Veja os serviços e preços, escolha o horário que funciona pra você e confirme pelo WhatsApp. Simples assim.</p>
+      <div class="actions">
+        <a class="btn btn-whats" href="#agendar">Agendar pelo WhatsApp</a>
+        <a class="btn btn-light" href="#servicos">Ver serviços e preços</a>
+      </div>
+      <div class="meta">
+        <span><strong>Segunda a sábado</strong> · 9h às 19h</span>
+        <span><strong>Rua Exemplo, 123</strong> · Recife/PE</span>
+        <span><strong>Pix, cartão e dinheiro</strong></span>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <h2>Serviços</h2>
+      <p class="sub">Preço claro, antes de sentar na cadeira.</p>
+      <div class="services">
+        <div class="service">
+          <div><h3>Corte</h3><p>Social, degradê ou na tesoura, com acabamento.</p></div>
+          <div class="price">R$ 35</div>
+          <button class="pick" data-service="Corte — R$ 35">Escolher</button>
+        </div>
+        <div class="service">
+          <div><h3>Corte + barba <span class="tag">· mais pedido</span></h3><p>O cuidado completo, num horário só.</p></div>
+          <div class="price">R$ 55</div>
+          <button class="pick" data-service="Corte + barba — R$ 55">Escolher</button>
+        </div>
+        <div class="service">
+          <div><h3>Barba</h3><p>Modelagem e finalização com toalha quente.</p></div>
+          <div class="price">R$ 30</div>
+          <button class="pick" data-service="Barba — R$ 30">Escolher</button>
+        </div>
+        <div class="service">
+          <div><h3>Pezinho / acabamento</h3><p>Pra manter o corte alinhado por mais tempo.</p></div>
+          <div class="price">R$ 15</div>
+          <button class="pick" data-service="Pezinho / acabamento — R$ 15">Escolher</button>
+        </div>
+        <div class="service">
+          <div><h3>Sobrancelha</h3><p>Limpeza e desenho natural.</p></div>
+          <div class="price">R$ 15</div>
+          <button class="pick" data-service="Sobrancelha — R$ 15">Escolher</button>
+        </div>
+        <div class="service">
+          <div><h3>Platinado / pigmentação</h3><p>Com avaliação prévia, pra cuidar do seu cabelo.</p></div>
+          <div class="price">a partir de R$ 80</div>
+          <button class="pick" data-service="Platinado / pigmentação — a partir de R$ 80">Escolher</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendar">
+      <h2>Agendar</h2>
+      <p class="sub">Preencha rapidinho e a gente abre o WhatsApp com a mensagem pronta. É só enviar.</p>
+      <form class="booking" id="bookingForm">
+        <label for="service">Serviço</label>
+        <select id="service">
+          <option>Corte — R$ 35</option>
+          <option selected>Corte + barba — R$ 55</option>
+          <option>Barba — R$ 30</option>
+          <option>Pezinho / acabamento — R$ 15</option>
+          <option>Sobrancelha — R$ 15</option>
+          <option>Platinado / pigmentação — a partir de R$ 80</option>
+        </select>
+
+        <label for="barber">Barbeiro</label>
+        <select id="barber">
+          <option>Sem preferência</option>
+          <option>Rafa</option>
+          <option>Diego</option>
+          <option>Lucas</option>
+        </select>
+
+        <label for="when">Dia e horário preferidos</label>
+        <input id="when" type="text" placeholder="Ex.: sábado, umas 10h">
+
+        <label for="name">Seu nome</label>
+        <input id="name" type="text" placeholder="Como podemos te chamar?">
+
+        <p class="summary" id="summary" aria-live="polite"></p>
+        <button class="btn btn-whats" type="submit" style="width:100%">Confirmar no WhatsApp</button>
+      </form>
+    </section>
+
+    <section id="local">
+      <div class="two">
+        <div>
+          <h2>Local e horário</h2>
+          <p class="sub">Passe pra conhecer, ou agende antes pra garantir seu horário.</p>
+          <ul class="info">
+            <li><span>Endereço</span><strong>Rua Exemplo, 123 — Recife/PE</strong></li>
+            <li><span>Horário</span><strong>Seg a sáb · 9h às 19h</strong></li>
+            <li><span>Pagamento</span><strong>Pix · cartão · dinheiro</strong></li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=Recife+PE" target="_blank" rel="noopener">Ver no mapa</a>
+          </div>
+        </div>
+        <div>
+          <h2>Dúvidas frequentes</h2>
+          <details>
+            <summary>Preciso agendar ou posso chegar direto?</summary>
+            <p>Agendando pelo WhatsApp, seu horário fica reservado. Chegando direto, atendemos por ordem de chegada se houver vaga.</p>
+          </details>
+          <details>
+            <summary>Posso remarcar?</summary>
+            <p>Pode. É só chamar no WhatsApp com um pouco de antecedência.</p>
+          </details>
+          <details>
+            <summary>Quais formas de pagamento vocês aceitam?</summary>
+            <p>Pix, cartão e dinheiro.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Pronto pra alinhar o visual?</h2>
+      <p>Escolha o serviço, o horário, e confirme em menos de um minuto.</p>
+      <a class="btn btn-whats" href="#agendar">Agendar meu horário</a>
+    </section>
+  </div>
+</main>
+
+<footer>Navalha de Ouro — página de demonstração, criada para apresentação.</footer>
+<a class="btn btn-whats float" href="#agendar">Agendar no WhatsApp</a>
+
+<script>
+  const service = document.getElementById('service');
+  const barber  = document.getElementById('barber');
+  const when    = document.getElementById('when');
+  const name    = document.getElementById('name');
+  const summary = document.getElementById('summary');
+
+  function updateSummary(){
+    const parts = [service.value, 'com ' + barber.value.toLowerCase()];
+    if (when.value.trim()) parts.push(when.value.trim());
+    summary.innerHTML = 'Seu agendamento: <strong>' + parts.join(' · ') + '</strong>';
+  }
+  [service, barber, when, name].forEach(el => el.addEventListener('input', updateSummary));
+  updateSummary();
+
+  document.querySelectorAll('.pick').forEach(btn => {
+    btn.addEventListener('click', () => {
+      service.value = btn.dataset.service;
+      updateSummary();
+      document.getElementById('agendar').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const lines = ['Olá! Quero agendar um horário.'];
+    if (name.value.trim()) lines.push('Nome: ' + name.value.trim());
+    lines.push('Serviço: ' + service.value);
+    lines.push('Barbeiro: ' + barber.value);
+    if (when.value.trim()) lines.push('Dia/horário preferido: ' + when.value.trim());
+    window.open('https://wa.me/5581999999999?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
